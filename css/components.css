@@ -1,0 +1,319 @@
+/* ============================================
+   喵喵督学 - 组件样式
+   ============================================ */
+
+/* ---------- 按钮 ---------- */
+.btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sp-1);
+  min-height: var(--btn-height);
+  padding: 0 var(--sp-4);
+  border: none;
+  border-radius: var(--r-input);
+  font-size: var(--fs-body);
+  font-weight: 600;
+  cursor: pointer;
+  transition: filter 0.15s, transform 0.1s;
+  user-select: none;
+  width: 100%;
+}
+.btn:active { transform: scale(0.98); }
+.btn:disabled { opacity: 0.55; cursor: not-allowed; }
+
+.btn-primary { background: var(--caramel); color: #fff; }
+.btn-primary:hover:not(:disabled) { filter: brightness(1.06); }
+
+.btn-secondary {
+  background: var(--pudding-apricot);
+  color: var(--cocoa);
+}
+.btn-secondary:hover:not(:disabled) { filter: brightness(1.04); }
+
+.btn-soft {
+  background: var(--matcha-light);
+  color: var(--cocoa);
+}
+
+.btn-outline {
+  background: transparent;
+  border: 1.5px solid var(--border-warm);
+  color: var(--cocoa);
+}
+
+.btn-danger { background: #C96B4A; color: #fff; }
+
+/* 小尺寸按钮 */
+.btn-sm { min-height: 38px; padding: 0 var(--sp-3); font-size: var(--fs-aux); width: auto; }
+
+/* ---------- 卡片 ---------- */
+.card {
+  background: var(--pure-white);
+  border-radius: var(--r-card);
+  box-shadow: var(--shadow-card);
+  padding: var(--sp-3);
+}
+
+/* ---------- 表单 ---------- */
+.field { margin-bottom: var(--sp-3); }
+
+.field-label {
+  display: block;
+  font-size: var(--fs-aux);
+  color: var(--warm-gray);
+  margin-bottom: 6px;
+  font-weight: 500;
+}
+
+.field-input-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.field-input {
+  width: 100%;
+  min-height: 48px;
+  padding: 0 var(--sp-3);
+  border: 1.5px solid var(--border-warm);
+  border-radius: var(--r-input);
+  background: var(--pure-white);
+  font-size: var(--fs-body);
+  color: var(--cocoa);
+  transition: border-color 0.15s;
+}
+.field-input::placeholder { color: var(--warm-gray); }
+.field-input:focus { border-color: var(--caramel); outline: none; }
+
+.field-input.with-suffix { padding-right: 96px; }
+
+/* 密码可见性切换 */
+.pwd-toggle {
+  position: absolute;
+  right: var(--sp-2);
+  width: 40px; height: 40px;
+  display: flex; align-items: center; justify-content: center;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  color: var(--warm-gray);
+  border-radius: 8px;
+}
+.pwd-toggle:hover { color: var(--caramel); }
+
+/* 字段错误提示 */
+.field-error {
+  display: none;
+  font-size: var(--fs-aux);
+  color: #C96B4A;
+  margin-top: 4px;
+  margin-left: 2px;
+}
+.field-error.show { display: block; }
+.field.invalid .field-input { border-color: #C96B4A; }
+
+/* 复选框行 */
+.check-row {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-1);
+  cursor: pointer;
+  user-select: none;
+  font-size: var(--fs-aux);
+  color: var(--warm-gray);
+}
+.check-row input { width: 18px; height: 18px; accent-color: var(--caramel); cursor: pointer; }
+
+/* ---------- 弹窗 ---------- */
+.modal-mask {
+  position: fixed;
+  inset: 0;
+  background: rgba(67, 55, 47, 0.45);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  z-index: 100;
+  animation: fadeIn 0.2s ease;
+}
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+.modal-sheet {
+  width: 100%;
+  max-width: 720px;
+  max-height: 88vh;
+  overflow-y: auto;
+  background: var(--cream-bg);
+  border-radius: var(--r-sheet-top) var(--r-sheet-top) 0 0;
+  padding: var(--sp-4) var(--sp-page-x) calc(env(safe-area-inset-bottom) + var(--sp-3));
+  animation: sheetUp 0.25s ease;
+}
+@keyframes sheetUp { from { transform: translateY(40px); opacity: 0.6; } to { transform: translateY(0); opacity: 1; } }
+
+/* 居中确认弹窗 */
+.modal-center-mask {
+  position: fixed;
+  inset: 0;
+  background: rgba(67, 55, 47, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 110;
+  padding: var(--sp-page-x);
+  animation: fadeIn 0.2s ease;
+}
+.modal-center {
+  width: 100%;
+  max-width: 360px;
+  background: var(--pure-white);
+  border-radius: var(--r-card);
+  padding: var(--sp-4) var(--sp-3) var(--sp-3);
+  box-shadow: var(--shadow-float);
+  animation: popIn 0.2s ease;
+}
+@keyframes popIn { from { transform: scale(0.92); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+
+.modal-title {
+  font-size: var(--fs-module-title);
+  font-weight: 700;
+  color: var(--cocoa);
+  text-align: center;
+  margin-bottom: var(--sp-2);
+}
+
+.modal-text {
+  font-size: var(--fs-body);
+  color: var(--warm-gray);
+  text-align: center;
+  margin-bottom: var(--sp-3);
+}
+
+.modal-actions { display: flex; flex-direction: column; gap: var(--sp-1); }
+
+/* ---------- Toast 提示 ---------- */
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 96px;
+  transform: translateX(-50%);
+  background: var(--cocoa);
+  color: #fff;
+  font-size: var(--fs-aux);
+  padding: 10px var(--sp-4);
+  border-radius: 999px;
+  z-index: 200;
+  animation: toastIn 0.25s ease;
+  max-width: 86vw;
+  text-align: center;
+}
+@keyframes toastIn { from { opacity: 0; transform: translate(-50%, 10px); } to { opacity: 1; transform: translate(-50%, 0); } }
+
+/* ---------- 标签徽章 ---------- */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: var(--fs-aux);
+  font-weight: 600;
+}
+
+/* ---------- 空状态 ---------- */
+.empty-state {
+  text-align: center;
+  padding: var(--sp-4) var(--sp-3);
+  color: var(--warm-gray);
+  font-size: var(--fs-aux);
+}
+.empty-state .empty-icon { font-size: 40px; margin-bottom: var(--sp-1); opacity: 0.5; }
+
+/* ---------- 分段控件（正/倒计时切换、状态筛选） ---------- */
+.segment {
+  display: flex;
+  background: var(--pure-white);
+  border: 1.5px solid var(--border-warm);
+  border-radius: var(--r-input);
+  padding: 3px;
+  gap: 3px;
+}
+.segment-btn {
+  flex: 1;
+  min-height: 38px;
+  border: none;
+  background: transparent;
+  border-radius: 8px;
+  font-size: var(--fs-aux);
+  font-weight: 600;
+  color: var(--warm-gray);
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.segment-btn.active {
+  background: var(--caramel);
+  color: #fff;
+}
+
+/* ---------- 单选卡片（专注预设） ---------- */
+.radio-card {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  padding: var(--sp-3);
+  background: var(--pure-white);
+  border: 2px solid var(--border-warm);
+  border-radius: var(--r-card);
+  cursor: pointer;
+  transition: all 0.15s;
+  min-height: var(--touch-min);
+}
+.radio-card.active {
+  border-color: var(--caramel);
+  background: #FDF4EA;
+}
+.radio-card .radio-dot {
+  width: 20px; height: 20px;
+  border-radius: 50%;
+  border: 2px solid var(--border-warm);
+  flex-shrink: 0;
+  position: relative;
+  transition: border-color 0.15s;
+}
+.radio-card.active .radio-dot { border-color: var(--caramel); }
+.radio-card.active .radio-dot::after {
+  content: '';
+  position: absolute;
+  inset: 3px;
+  border-radius: 50%;
+  background: var(--caramel);
+}
+
+/* ---------- 进度条 ---------- */
+.progress-track {
+  height: 10px;
+  background: var(--border-warm);
+  border-radius: 999px;
+  overflow: hidden;
+}
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--done-green), #B5C97A);
+  border-radius: 999px;
+  transition: width 0.3s ease;
+}
+
+/* ---------- 图标按钮 ---------- */
+.icon-btn {
+  width: var(--touch-min);
+  height: var(--touch-min);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  border-radius: 12px;
+  color: var(--cocoa);
+  flex-shrink: 0;
+}
+.icon-btn:active { background: rgba(167, 91, 53, 0.1); }

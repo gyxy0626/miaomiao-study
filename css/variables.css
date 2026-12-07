@@ -1,0 +1,76 @@
+/* ============================================
+   喵喵督学 - 设计令牌（来自交付文档表格1-2）
+   ============================================ */
+:root {
+  /* 全站 UI 标准色 */
+  --cream-bg: #FFF8EE;        /* 奶油白 - 全局背景 */
+  --pure-white: #FFFFFF;      /* 纯白 - 表单、卡片 */
+  --caramel: #A75B35;         /* 焦糖棕 - 主按钮、主操作、选中 */
+  --cocoa: #43372F;           /* 深可可 - 标题、正文、图标 */
+  --warm-gray: #8D7665;       /* 暖灰棕 - 次级信息、占位 */
+  --border-warm: #DDD0C2;     /* 浅暖边框 - 分割、描边 */
+  --pudding-apricot: #EAC39D; /* 布丁杏 - 装饰、辅助按钮 */
+  --matcha-light: #E1EBDF;    /* 浅抹茶绿 - 辅助卡片、休息提示 */
+  --coin-gold: #D6A64C;       /* 金币金 - 喵币与奖励 */
+  --warm-apricot: #F4E3D2;    /* 暖杏 - 主页快捷入口交替1 */
+  --oat: #EFE4CE;             /* 燕麦 - 主页快捷入口交替2 */
+  --focus-orange: #FFAA32;    /* 专注橙 - 专注圆环与强调 */
+  --rest-green: #A3AE65;      /* 休息绿 - 休息圆环 */
+  --done-green: #99AE47;      /* 完成绿 - 圆形勾选 */
+  --paw-orange: #DF8736;      /* 猫爪橙 - 陪伴提示 */
+
+  /* 日历状态色（来自05页配色） */
+  --cal-done-bg: #F8DCD5;     /* 已完成底 */
+  --cal-done-text: #A94C42;   /* 完成文字 */
+  --cal-todo-bg: #DCE8F6;     /* 未完成底 */
+  --cal-todo-text: #42678F;   /* 未完成文字 */
+  --cal-today-border: #C69A52;/* 今日描边 */
+
+  /* 任务优先级色（来自06页配色） */
+  --prio-a-bg: #F8DCD5; --prio-a-text: #A94C42;
+  --prio-b-bg: #F5E4C8; --prio-b-text: #785323;
+  --prio-c-bg: #DCEBDE; --prio-c-text: #476B50;
+  --prio-d-bg: #E6E7EC; --prio-d-text: #656776;
+
+  /* 专注模式图标色（来自12页配色） */
+  --flag-brown: #D89532;      /* 旗帜 - 当前轮 */
+  --next-hourglass: #B87532;  /* 沙漏 - 下一阶段 */
+
+  /* 布丁喵角色标准色（来自IP角色设计规范） */
+  --cat-cream: #F6DFBD;       /* 奶油毛色 */
+  --cat-caramel-spot: #D4A17B;/* 焦糖耳斑 */
+  --cat-outline: #805F49;     /* 描边棕 */
+  --cat-blush: #EAB1A0;       /* 腮红粉 */
+  --cat-scarf: #708A70;       /* 围巾抹茶绿 */
+  --cat-hourglass: #D6A64C;   /* 沙漏金 */
+
+  /* 字号（来自表格2） */
+  --fs-brand: 30px;           /* 品牌标题 28-32px */
+  --fs-page-title: 26px;      /* 页标题 24-28px */
+  --fs-module-title: 19px;    /* 模块标题 18-20px */
+  --fs-body: 15px;            /* 正文 14-16px */
+  --fs-aux: 13px;             /* 辅助 12-14px */
+  --fs-timer: 56px;           /* 计时数字 52-64px */
+
+  /* 间距（来自表格2） */
+  --sp-page-x: 16px;          /* 页面左右 */
+  --sp-1: 8px;
+  --sp-2: 12px;
+  --sp-3: 16px;
+  --sp-4: 24px;
+  --btn-height: 50px;         /* 主按钮 48-52px */
+  --touch-min: 44px;          /* 热区至少 44×44px */
+
+  /* 圆角（来自表格2） */
+  --r-card: 18px;             /* 常规卡片 16-20px */
+  --r-input: 11px;            /* 输入与按钮 10-12px */
+  --r-sheet-top: 24px;        /* 07 弹窗顶部 */
+  --r-none: 0px;              /* 13 页面直角 */
+
+  /* 字体 */
+  --font-body: 'Noto Sans SC', 'Microsoft YaHei', 'PingFang SC', sans-serif;
+
+  /* 阴影 */
+  --shadow-card: 0 2px 12px rgba(67, 55, 47, 0.08);
+  --shadow-float: 0 4px 20px rgba(67, 55, 47, 0.14);
+}
